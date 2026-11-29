@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>КотоГород 3D — Отель, Приют, Больница и Магазины</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Верхняя панель статуса -->
+  <header id="hud-top">
+    <div class="brand-chip">
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-title">КотоГород 3D</div>
+        <div id="location-label" class="brand-sub">Улица · У отеля</div>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-pill" title="Монетки">
+        <span class="stat-icon">🪙</span>
+        <span id="coins-value">500</span>
+      </div>
+      <div class="stat-pill" title="Питомец рядом">
+        <span class="stat-icon" id="pet-icon">🐾</span>
+        <span id="pet-name">Нет питомца (возьмите в приюте)</span>
+      </div>
+      <div class="stat-pill" title="Здоровье питомца">
+        <span class="stat-icon">💚</span>
+        <span id="pet-health">—</span>
+      </div>
+    </div>
+
+    <div class="quick-nav">
+      <button class="nav-btn" data-drive="hotel" title="Поехать к Отелю">🏨 Отель</button>
+      <button class="nav-btn" data-drive="clothes" title="Поехать в Магазин одежды для котят">👗 Одежда котят</button>
+      <button class="nav-btn" data-drive="shelter" title="Поехать в Приют животных">🐾 Приют (4)</button>
+      <button class="nav-btn" data-drive="furniture" title="Поехать в Магазин мебели для кошек и людей">🛋️ Мебель</button>
+      <button class="nav-btn" data-drive="hospital" title="Поехать в Больницу для животных">🏥 Больница</button>
+    </div>
+  </header>
+
+  <!-- Подсказка взаимодействия по центру снизу -->
+  <div id="prompt-banner" class="hidden">
+    <span id="prompt-text">Нажмите [E], чтобы взаимодействовать</span>
+    <button id="prompt-action-btn">Действие [E]</button>
+  </div>
+
+  <!-- Панель управления машиной / GPS -->
+  <aside id="car-hud" class="hidden">
+    <div class="car-hud-title">🚗 Вы за рулём машины</div>
+    <div class="car-hud-sub">WASD / Стрелки — ехать самому · [F] — выйти · Или выберите куда поехать:</div>
+    <div class="car-gps-buttons">
+      <button data-gps="hospital">🏥 В больницу</button>
+      <button data-gps="clothes">👗 В магазин одежды</button>
+      <button data-gps="furniture">🛋️ В магазин мебели</button>
+      <button data-gps="shelter">🐾 В приют</button>
+      <button data-gps="hotel">🏨 К отелю</button>
+    </div>
+  </aside>
+
+  <!-- Мини-карта и подсказка управления -->
+  <div id="minimap-panel">
+    <canvas id="minimap" width="168" height="168"></canvas>
+    <div class="controls-hint">
+      <div><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> — ходить / ехать</div>
+      <div><kbd>Мышь</kbd> (зажать) — вращать 3D камеру</div>
+      <div><kbd>F</kbd> — сесть / выйти из машины</div>
+      <div><kbd>E</kbd> — открыть / действие</div>
+    </div>
+  </div>
+
+  <!-- Мобильные кнопки управления -->
+  <div id="touch-controls">
+    <div class="dpad">
+      <button class="touch-btn up" data-key="KeyW">▲</button>
+      <button class="touch-btn left" data-key="KeyA">◀</button>
+      <button class="touch-btn down" data-key="KeyS">▼</button>
+      <button class="touch-btn right" data-key="KeyD">▶</button>
+    </div>
+    <div class="touch-actions">
+      <button id="btn-car-toggle" class="touch-action-btn">🚗 Машина [F]</button>
+      <button id="btn-interact" class="touch-action-btn primary">✨ Действие [E]</button>
+    </div>
+  </div>
+
+  <!-- Уведомления (тосты) -->
+  <div id="toast-container"></div>
+
+  <!-- Модальное окно магазинов, приюта, отеля и больницы -->
+  <div id="modal-backdrop" class="hidden">
+    <div id="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">Здание</h2>
+          <p id="modal-subtitle">Описание</p>
+        </div>
+        <button id="modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
